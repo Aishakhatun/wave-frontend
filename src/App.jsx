@@ -2,7 +2,7 @@ import { Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
-import RakshabandhanPopup from './components/RakshabandhanPopup';
+import DiwaliPopup from './components/DiwaliPopup';
 import Home from './pages/Home';
 import About from './pages/About';
 import Products from './pages/Products';
@@ -21,7 +21,7 @@ function App() {
   return (
     <>
       <ScrollToTop />
-      <RakshabandhanPopup />
+      <DiwaliPopup />
       <div className="app">
         <Navbar />
         <main className="overflow-hidden">

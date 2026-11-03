@@ -49,8 +49,8 @@ const NEARBY_SHOPS = [
     address: '102 Premier Plaza, MG Road, Bengaluru',
     distance: '1.2 km',
     timing: '9:00 AM - 9:30 PM',
-    phone: '+91 76003 04304',
-    rawPhone: '7600304304',
+    phone: '+91 95869 28554',
+    rawPhone: '9586928554',
     upiId: '9586928554-2@ybl',
     owner: 'Rajesh Kumar (Manager)',
     mapUrl: 'https://maps.google.com/?q=MG+Road+Bengaluru',
@@ -71,7 +71,7 @@ export default function ProductPurchaseStepper({ product, isOpen, onClose }) {
 
   if (!isOpen || !product) return null;
 
-  const imagesList = [product.image, product.descriptionImage].filter(Boolean);
+  const imagesList = product.isDiwaliOffer ? [product.image] : [product.image, product.descriptionImage].filter(Boolean);
 
   const handleCopy = (text, type) => {
     navigator.clipboard.writeText(text);
@@ -102,7 +102,7 @@ export default function ProductPurchaseStepper({ product, isOpen, onClose }) {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 15 }}
           transition={{ type: 'spring', damping: 28, stiffness: 350 }}
-          className="relative w-full max-w-xl bg-white rounded-2xl shadow-2xl overflow-hidden z-10 border border-slate-100 max-h-[88vh] flex flex-col my-auto"
+          className="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl overflow-hidden z-10 border border-slate-100 max-h-[92vh] flex flex-col my-auto"
         >
           {/* Top Bar Header */}
           <div className="flex items-center justify-between px-4 pt-3.5 pb-2.5 bg-white shrink-0 border-b border-slate-100">
@@ -126,18 +126,20 @@ export default function ProductPurchaseStepper({ product, isOpen, onClose }) {
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-stretch">
                 
                 {/* Left Column: Image Gallery & Carousel Dots */}
-                <div className="sm:col-span-5 flex flex-col">
-                  <div className="w-full flex-1 min-h-[220px] rounded-xl bg-slate-50 border border-slate-100 p-3 flex items-center justify-center overflow-hidden relative group">
+                <div className="sm:col-span-5 flex flex-col justify-center">
+                  <div className={`w-full aspect-square rounded-2xl overflow-hidden relative shadow-sm border border-slate-100 flex items-center justify-center ${
+                    product.isDiwaliOffer ? 'bg-[#18030a]' : 'bg-slate-50'
+                  }`}>
                     <motion.img
                       key={activeImageIndex}
-                      initial={{ opacity: 0, scale: 0.95 }}
+                      initial={{ opacity: 0, scale: 0.96 }}
                       animate={{ opacity: 1, scale: 1 }}
-                      transition={{ duration: 0.3 }}
+                      transition={{ duration: 0.25 }}
                       src={imagesList[activeImageIndex] || product.image}
                       alt={product.name}
                       loading="lazy"
                       decoding="async"
-                      className="w-full h-full object-contain drop-shadow-md"
+                      className={`w-full h-full ${product.isDiwaliOffer ? 'object-cover' : 'object-contain p-3 drop-shadow-md'}`}
                     />
 
                     {imagesList.length > 1 && (
@@ -152,7 +154,7 @@ export default function ProductPurchaseStepper({ product, isOpen, onClose }) {
 
                   {/* Image Carousel Dots */}
                   {imagesList.length > 1 && (
-                    <div className="flex gap-1 mt-2">
+                    <div className="flex justify-center gap-1 mt-2">
                       {imagesList.map((_, idx) => (
                         <button
                           key={idx}
@@ -167,7 +169,7 @@ export default function ProductPurchaseStepper({ product, isOpen, onClose }) {
                 </div>
 
                 {/* Right Column: Complete Product Info */}
-                <div className="sm:col-span-7 flex flex-col text-left space-y-3">
+                <div className="sm:col-span-7 flex flex-col text-left space-y-2.5">
                   
                   {/* Category & Badge Row */}
                   <div className="flex items-center gap-1.5 flex-wrap">
@@ -205,9 +207,13 @@ export default function ProductPurchaseStepper({ product, isOpen, onClose }) {
                         ₹{product.originalPrice}
                       </span>
                     )}
-                    {product.discount && (
+                    {(product.originalPrice && product.price && product.originalPrice > product.price
+                      ? `${Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)}% OFF`
+                      : product.discount) && (
                       <span className="px-2 py-0.5 rounded-full text-[8px] font-black uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200/60">
-                        {product.discount}
+                        {product.originalPrice && product.price && product.originalPrice > product.price
+                          ? `${Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)}% OFF`
+                          : product.discount}
                       </span>
                     )}
                     <span className="inline-block px-2 py-0.5 rounded-lg bg-slate-100 text-slate-600 font-bold text-[9px] uppercase tracking-wider">
@@ -498,7 +504,7 @@ export default function ProductPurchaseStepper({ product, isOpen, onClose }) {
                 <div className="grid grid-cols-2 gap-3 pt-1">
                   {/* Call Button */}
                   <a
-                    href="tel:+917600304304"
+                    href="tel:+919586928554"
                     className="py-3 px-4 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-md shadow-slate-900/10 hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0"
                   >
                     <div className="w-5 h-5 rounded-full bg-emerald-500/20 flex items-center justify-center shrink-0">
@@ -509,7 +515,7 @@ export default function ProductPurchaseStepper({ product, isOpen, onClose }) {
 
                   {/* WhatsApp Button */}
                   <a
-                    href={`https://wa.me/917600304304?text=${encodeURIComponent(
+                    href={`https://wa.me/919586928554?text=${encodeURIComponent(
                       `Hi! I'm interested in buying "${product.name}" from your store.`
                     )}`}
                     target="_blank"

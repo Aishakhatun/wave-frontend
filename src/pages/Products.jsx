@@ -16,9 +16,119 @@ import p4Desc from '../assets/product4_description.jpeg';
 import p5Img from '../assets/product5.jpg';
 import p5Desc from '../assets/product5_description.jpeg';
 import gummiComboImg from '../assets/gummies_combo_rakhi.png';
+import diwaliGummiesImg from '../assets/diwali_combo_gummies.jpg';
+import diwaliSaltImg from '../assets/diwali_combo_salt.jpg';
+import diwaliShampooImg from '../assets/diwali_combo_shampoo.jpg';
+import diwaliAllInOneImg from '../assets/diwali_combo_allinone.jpg';
+import pouchImg from '../assets/wave_pouch.jpg';
 
 // ── Static product data with complete purchase options ─────────────────────────
 const PRODUCTS = [
+  // ── Diwali Special Festive Offers ──────────────────────────────────────
+  {
+    id: 7,
+    name: 'Diwali Special: 3 Gummies Combo + 1 FREE Pouch',
+    tagline: 'Calcium+D2 · KidsVita · Hair, Skin & Nails + FREE Stylish Pouch',
+    category: 'Diwali Offers',
+    badge: '🪔 Diwali Special',
+    isDiwaliOffer: true,
+    weight: '3 × 30 Gummies + 1 Pouch',
+    price: 810,
+    originalPrice: 1396,
+    discount: '42% OFF',
+    rating: 5.0,
+    reviewsCount: 340,
+    image: diwaliGummiesImg,
+    freePouch: true,
+    description:
+      'Brighten your festive season with our 3-Gummies wellness hamper (Calcium+D2, KidsVita & HSN), plus our exclusive designer travel pouch completely FREE.',
+    benefits: [
+      '3 Complete Daily Wellness Formulations (Zero Sugar)',
+      'Includes 1 FREE Designer Wave Travel Pouch (Worth ₹499)',
+      'Limited Shubh Diwali Festive Batch'
+    ],
+    bgColor: '#fff1f2',
+    isStoreOnly: true,
+    offerEnds: 'Diwali Festive Edition',
+  },
+  {
+    id: 8,
+    name: 'Diwali Special: 3 Spa Salt + 1 FREE Pouch',
+    tagline: '3 × 200g Intense Glowing Spa Salt + FREE Stylish Pouch',
+    category: 'Diwali Offers',
+    badge: '🪔 Festive Glow',
+    isDiwaliOffer: true,
+    weight: '3 × 200g + 1 Pouch',
+    price: 799,
+    originalPrice: 1546,
+    discount: '48% OFF',
+    rating: 5.0,
+    reviewsCount: 280,
+    image: diwaliSaltImg,
+    freePouch: true,
+    description:
+      'Reveal silky-smooth festive radiance with 3 packs of Intense Glowing Spa Salt (200g each), plus our complimentary designer travel pouch 100% FREE.',
+    benefits: [
+      'Deep mineral exfoliation for instant radiant glow',
+      'Includes 1 FREE Designer Wave Travel Pouch (Worth ₹499)',
+      'Complete festive body care pampering'
+    ],
+    bgColor: '#e7f8fc',
+    isStoreOnly: true,
+    offerEnds: 'Diwali Festive Edition',
+  },
+  {
+    id: 9,
+    name: 'Diwali Special: 3 Dry Shampoo + 1 FREE Pouch',
+    tagline: '3 × 100ml Instant Refresh Dry Shampoo + FREE Stylish Pouch',
+    category: 'Diwali Offers',
+    badge: '🪔 Festive Fresh',
+    isDiwaliOffer: true,
+    weight: '3 × 100ml + 1 Pouch',
+    price: 799,
+    originalPrice: 1546,
+    discount: '48% OFF',
+    rating: 5.0,
+    reviewsCount: 210,
+    image: diwaliShampooImg,
+    freePouch: true,
+    description:
+      'Stay party-ready all festive season with 3 Wave Dry Shampoos (100ml each) that absorb oil and add bouncy volume — with our designer beauty pouch 100% FREE.',
+    benefits: [
+      'Instant bouncy volume & oil absorption (zero residue)',
+      'Includes 1 FREE Designer Wave Travel Pouch (Worth ₹499)',
+      'Compact & travel-friendly for celebrations'
+    ],
+    bgColor: '#fff4eb',
+    isStoreOnly: true,
+    offerEnds: 'Diwali Festive Edition',
+  },
+  {
+    id: 10,
+    name: 'Diwali Special: Festive Trio + 1 FREE Pouch',
+    tagline: '1 Spa Salt + 1 Gummy + 1 Dry Shampoo + FREE Stylish Pouch',
+    category: 'Diwali Offers',
+    badge: '🪔 Bestseller Combo',
+    isDiwaliOffer: true,
+    weight: '1 Salt + 1 Gummy + 1 Shampoo + 1 Pouch',
+    price: 799,
+    originalPrice: 1496,
+    discount: '47% OFF',
+    rating: 5.0,
+    reviewsCount: 450,
+    image: diwaliAllInOneImg,
+    freePouch: true,
+    description:
+      'The quintessential head-to-toe Diwali glow hamper: 1 Spa Salt (200g), 1 Dry Shampoo (100ml), and 1 Wellness Gummy (30s) — plus our designer zippered pouch 100% FREE.',
+    benefits: [
+      'Complete head-to-toe festive beauty & wellness care',
+      'Includes 1 FREE Designer Wave Travel Pouch (Worth ₹499)',
+      'Our most popular Diwali gifting hamper'
+    ],
+    bgColor: '#fef3c7',
+    isStoreOnly: true,
+    offerEnds: 'Diwali Festive Edition',
+  },
   // ── Raksha Bandhan Sibling Gummies Combo ──────────────────────────────────
   {
     id: 6,
@@ -31,7 +141,7 @@ const PRODUCTS = [
     weight: '3 × 30 Gummies',
     price: 650,
     originalPrice: 897,
-    discount: '27% OFF',
+    discount: '28% OFF',
     rating: 5.0,
     reviewsCount: 80,
     image: gummiComboImg,
@@ -197,6 +307,9 @@ const Products = () => {
   const visibleProducts = PRODUCTS.filter(p => !p.isTirangaCombo || isOfferActive);
 
   useEffect(() => {
+    if (location.state?.filter) {
+      setFilter(location.state.filter);
+    }
     if (location.state?.selectedProductName) {
       const match = visibleProducts.find(p => p.name === location.state.selectedProductName);
       if (match) {
@@ -206,7 +319,11 @@ const Products = () => {
     }
   }, [location.state, visibleProducts]);
 
-  const categories = ['All', ...new Set(visibleProducts.map(p => p.category))];
+  const categories = [
+    'All',
+    'Diwali Offers',
+    ...new Set(visibleProducts.filter(p => p.category !== 'Diwali Offers').map(p => p.category))
+  ];
   const filteredProducts = visibleProducts.filter(p => {
     const matchCat = filter === 'All' || p.category === filter;
     const matchSearch = p.name.toLowerCase().includes(search.toLowerCase());
@@ -309,21 +426,26 @@ const Products = () => {
                       className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105 drop-shadow-sm"
                     />
 
-                    {/* Rakhi Festive Badge */}
-                    {isOfferActive && product.indOffer ? (
-                      <div className="absolute top-2 left-2 flex items-center gap-1 bg-white/95 backdrop-blur-sm px-2 py-1 rounded-full shadow-sm border border-[#db2777]/30">
-                        <span className="text-[10px]">💝</span>
-                        <span className="text-[7px] font-black uppercase tracking-wider text-[#db2777]">
-                          {product.isTirangaCombo ? 'Rakhi Special' : 'Rakhi Offer'}
+                    {/* Festive / Offer Badge */}
+                    {product.isDiwaliOffer ? (
+                      <div className="absolute top-2 left-2 flex items-center gap-1.5 bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 text-white px-2.5 py-1 rounded-full shadow-md border border-amber-300">
+                        <span className="text-[11px]">🪔</span>
+                        <span className="text-[8px] font-black uppercase tracking-wider text-amber-50">
+                          Diwali Special
                         </span>
                       </div>
-                    ) : (
-                      /* Category / normal Badge */
-                      product.badge && (
-                        <div className="absolute top-2 left-2 bg-white/90 backdrop-blur px-2.5 py-0.5 rounded-full text-[8px] font-black text-ocean uppercase tracking-wider shadow-sm">
-                          {product.badge}
-                        </div>
-                      )
+                    ) : product.badge ? (
+                      <div className="absolute top-2 left-2 bg-white/90 backdrop-blur px-2.5 py-0.5 rounded-full text-[8px] font-black text-ocean uppercase tracking-wider shadow-sm">
+                        {product.badge}
+                      </div>
+                    ) : null}
+
+                    {/* Free Pouch Badge */}
+                    {product.freePouch && (
+                      <div className="absolute top-2 right-2 flex items-center gap-1 bg-emerald-600 text-white px-2 py-0.5 rounded-full text-[8px] font-black tracking-wider shadow-sm border border-emerald-300">
+                        <span>🎁</span>
+                        <span>FREE Pouch</span>
+                      </div>
                     )}
 
 
@@ -402,13 +524,16 @@ const Products = () => {
                       )}
                     </div>
 
-                    {/* Raksha Bandhan offer-ends label */}
-                    {isOfferActive && (
-                      <div className="flex items-center justify-center gap-2 mt-2 px-3 py-2 rounded-lg bg-gradient-to-r from-[#db2777]/20 via-pink-50/80 to-[#eab308]/20 border-2 border-[#db2777]/40 shadow-sm animate-pulse">
-                        <span className="text-[10px] filter drop-shadow">💝</span>
-                        <span className="text-[9.5px] font-black text-[#db2777] uppercase tracking-widest">
-                          OFFER TILL 28/08/2026
-                        </span>
+                    {/* Diwali Free Pouch Highlight Banner */}
+                    {product.isDiwaliOffer && (
+                      <div className="flex items-center justify-between gap-1 mt-2 px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-amber-50 via-yellow-50 to-emerald-50 border border-amber-300 shadow-sm">
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-[12px]">🪔</span>
+                          <span className="text-[9px] font-black text-amber-900 uppercase tracking-tight">
+                            Includes FREE Pouch (Worth ₹499)
+                          </span>
+                        </div>
+                        <span className="text-[12px]">🎁</span>
                       </div>
                     )}
 
@@ -425,9 +550,13 @@ const Products = () => {
                             ₹{product.originalPrice}
                           </span>
                         )}
-                        {product.discount && (
+                        {(product.originalPrice && product.price && product.originalPrice > product.price
+                          ? `${Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)}% OFF`
+                          : product.discount) && (
                           <span className="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[8px] font-black uppercase tracking-wider border border-emerald-200/60">
-                            {product.discount}
+                            {product.originalPrice && product.price && product.originalPrice > product.price
+                              ? `${Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)}% OFF`
+                              : product.discount}
                           </span>
                         )}
                       </div>

@@ -171,7 +171,7 @@ const Contact = () => {
                       <h4 className="font-black text-slate-400 text-[8px] uppercase tracking-[3px] mb-0.5">Contact Number</h4>
                       <span className="text-[9px] font-bold text-ocean bg-ocean/10 px-2 py-0.5 rounded-full transition-opacity">Call / WhatsApp</span>
                     </div>
-                    <p className="text-slate-800 font-extrabold text-xs sm:text-sm leading-tight group-hover:text-ocean transition-colors">+91 7600304304</p>
+                    <p className="text-slate-800 font-extrabold text-xs sm:text-sm leading-tight group-hover:text-ocean transition-colors">+91 9586928554</p>
                   </div>
                 </motion.div>
 
@@ -316,7 +316,7 @@ const Contact = () => {
       <PhoneChoiceModal 
         isOpen={isPhoneModalOpen} 
         onClose={() => setIsPhoneModalOpen(false)} 
-        phoneNumber="+91 7600304304" 
+        phoneNumber="+91 9586928554" 
       />
     </div>
   );

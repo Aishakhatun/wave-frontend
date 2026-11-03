@@ -87,7 +87,7 @@ const Footer = () => {
                 >
                   <FiPhone className="text-ocean text-xl shrink-0 mt-0.5 group-hover:text-coral transition-colors" />
                   <span className="text-sm font-medium leading-relaxed group-hover:text-ocean transition-colors">
-                    +91 7600304304
+                    +91 9586928554
                   </span>
                 </button>
               </li>
@@ -150,7 +150,7 @@ const Footer = () => {
       <PhoneChoiceModal 
         isOpen={isPhoneModalOpen} 
         onClose={() => setIsPhoneModalOpen(false)} 
-        phoneNumber="+91 7600304304" 
+        phoneNumber="+91 9586928554" 
       />
     </footer>
   );

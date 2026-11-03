@@ -2,7 +2,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FiPhoneCall, FiX } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
 
-const PhoneChoiceModal = ({ isOpen, onClose, phoneNumber = '+91 7600304304' }) => {
+const PhoneChoiceModal = ({ isOpen, onClose, phoneNumber = '+91 9586928554' }) => {
   if (!isOpen) return null;
 
   // Clean numeric phone number for tel: and whatsapp:
