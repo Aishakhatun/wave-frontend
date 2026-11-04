@@ -1,5 +1,5 @@
 /* ============================================================
-   Diwali Side Panel — Small Bottom-Right Wishes Popup
+   Diwali Side Panel — Modern Pastel Festive Wishes Popup
    ============================================================ */
 
 /* ── Panel Container ── */
@@ -8,21 +8,22 @@
   bottom: 24px;
   right: 24px;
   z-index: 9999;
-  width: 330px;
+  width: 336px;
   max-width: calc(100vw - 32px);
   border-radius: 26px;
   overflow: hidden;
-  background: linear-gradient(145deg, rgba(46, 8, 18, 0.96) 0%, rgba(26, 4, 10, 0.97) 100%);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1.5px solid rgba(250, 204, 21, 0.38);
+  /* Modern Pastel Festive Luxury Palette (Soft Ivory, Warm Peach & Rose-Blush) */
+  background: linear-gradient(150deg, rgba(255, 253, 250, 0.96) 0%, rgba(254, 245, 238, 0.97) 50%, rgba(255, 241, 243, 0.96) 100%);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1.5px solid rgba(245, 158, 11, 0.38);
   box-shadow:
-    0 20px 48px rgba(0, 0, 0, 0.5),
-    0 0 24px rgba(234, 179, 8, 0.2),
-    inset 0 1px 1px rgba(254, 240, 138, 0.35);
+    0 24px 60px rgba(180, 83, 9, 0.16),
+    0 8px 24px rgba(245, 158, 11, 0.12),
+    inset 0 1px 2px rgba(255, 255, 255, 0.95);
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   transform-origin: bottom right;
-  color: #ffffff;
+  color: #78350f;
 }
 
 /* ── Slide-in / out Spring Animations ── */
@@ -48,6 +49,29 @@
   100% { transform: translateX(130%) scale(0.8); opacity: 0; }
 }
 
+/* ── Traditional Rangoli Background Watermark ── */
+.diwali-rangoli-wrap {
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 240px;
+  height: 240px;
+  pointer-events: none;
+  opacity: 0.16;
+  z-index: 1;
+}
+
+.diwali-rangoli-svg {
+  width: 100%;
+  height: 100%;
+  animation: diwali-rangoli-spin 60s linear infinite;
+}
+
+@keyframes diwali-rangoli-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
 /* ── Content Wrapper ── */
 .diwali-panel-content {
   position: relative;
@@ -56,31 +80,32 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
 }
 
-/* ── Badge Pill ── */
+/* ── Modern Pastel Badge Pill ── */
 .diwali-badge-pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  background: rgba(180, 83, 9, 0.35);
-  border: 1px solid rgba(254, 240, 138, 0.4);
+  background: linear-gradient(135deg, rgba(254, 243, 199, 0.95) 0%, rgba(254, 215, 170, 0.95) 100%);
+  border: 1px solid rgba(245, 158, 11, 0.45);
   border-radius: 100px;
-  padding: 4px 12px;
+  padding: 4px 13px;
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.15);
 }
 
 .diwali-badge-star {
-  font-size: 10px;
-  color: #fde047;
+  font-size: 10.5px;
+  color: #d97706;
 }
 
 .diwali-badge-text {
   font-size: 9.5px;
   font-weight: 800;
-  color: #fef08a;
-  letter-spacing: 1px;
+  color: #92400e;
+  letter-spacing: 1.1px;
   text-transform: uppercase;
 }
 
@@ -90,8 +115,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 2px 0;
-  filter: drop-shadow(0 6px 14px rgba(245, 158, 11, 0.45));
+  margin: 1px 0;
+  filter: drop-shadow(0 6px 16px rgba(245, 158, 11, 0.4));
 }
 
 .diwali-flame-flicker {
@@ -111,8 +136,8 @@
 }
 
 @keyframes diwali-aura-breathe {
-  0%   { opacity: 0.55; transform: scale(0.92); }
-  100% { opacity: 0.95; transform: scale(1.15); }
+  0%   { opacity: 0.6; transform: scale(0.94); }
+  100% { opacity: 0.95; transform: scale(1.12); }
 }
 
 /* ── Typographic Block ── */
@@ -122,54 +147,57 @@
 }
 
 .diwali-wishes-title {
-  font-size: 21px;
+  font-size: 22px;
   font-weight: 900;
-  letter-spacing: -0.3px;
-  background: linear-gradient(135deg, #ffffff 0%, #fef08a 60%, #facc15 100%);
+  letter-spacing: -0.4px;
+  background: linear-gradient(135deg, #7c2d12 0%, #b45309 50%, #ea580c 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  margin: 0 0 8px 0;
+  margin: 0 0 7px 0;
+  filter: drop-shadow(0 1px 2px rgba(245, 158, 11, 0.15));
 }
 
-/* Heartfelt Greeting Quote Container */
+/* Heartfelt Greeting Quote Container in Pastel Glass */
 .diwali-quote-container {
   position: relative;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(254, 240, 138, 0.2);
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(245, 158, 11, 0.28);
   border-radius: 14px;
   padding: 10px 14px;
-  margin-bottom: 8px;
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.08);
+  margin-bottom: 7px;
+  box-shadow:
+    0 4px 14px rgba(180, 83, 9, 0.06),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95);
 }
 
 .diwali-quote-mark {
   font-family: Georgia, serif;
   font-size: 20px;
-  color: #facc15;
+  color: #ea580c;
   line-height: 0;
   display: inline-block;
   vertical-align: -4px;
-  opacity: 0.7;
+  opacity: 0.85;
 }
 
 .diwali-quote-text {
   font-size: 11.5px;
-  line-height: 1.5;
-  color: #fed7aa;
-  font-weight: 500;
+  line-height: 1.55;
+  color: #78350f;
+  font-weight: 600;
   margin: 0;
   display: inline;
 }
 
 .diwali-slogan {
   font-size: 11px;
-  color: #fde68a;
+  color: #9a3412;
   font-weight: 700;
   margin: 0;
   letter-spacing: 0.2px;
 }
 
-/* ── Interactive CTA Button ── */
+/* ── Modern Radiant Interactive CTA Button ── */
 .diwali-cta-btn {
   width: 100%;
   display: flex;
@@ -177,30 +205,30 @@
   justify-content: center;
   gap: 8px;
   padding: 11px 16px;
-  background: linear-gradient(135deg, #f59e0b 0%, #d97706 60%, #b45309 100%);
-  color: #451a03;
-  border: 1px solid #fef08a;
-  border-radius: 12px;
-  font-size: 12px;
+  background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+  color: #ffffff;
+  border: 1px solid rgba(254, 240, 138, 0.7);
+  border-radius: 13px;
+  font-size: 12.5px;
   font-weight: 900;
   letter-spacing: 0.3px;
   cursor: pointer;
-  box-shadow: 0 6px 18px rgba(217, 119, 6, 0.35);
+  box-shadow: 0 6px 18px rgba(234, 88, 12, 0.32);
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .diwali-cta-btn:hover {
-  background: linear-gradient(135deg, #facc15 0%, #f59e0b 100%);
+  background: linear-gradient(135deg, #fbbf24 0%, #f97316 100%);
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(234, 179, 8, 0.5);
+  box-shadow: 0 9px 24px rgba(234, 88, 12, 0.42);
 }
 
 .diwali-cta-diya {
   font-size: 14px;
-  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
 }
 
-/* ── Close Button ── */
+/* ── Minimal Close Button ── */
 .diwali-close-btn {
   position: absolute;
   top: 12px;
@@ -208,33 +236,35 @@
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(254, 240, 138, 0.3);
-  color: #fef08a;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: #92400e;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 11px;
+  font-weight: 800;
   cursor: pointer;
   transition: all 0.2s ease;
   z-index: 10;
+  box-shadow: 0 2px 6px rgba(180, 83, 9, 0.08);
 }
 
 .diwali-close-btn:hover {
-  background: #dc2626;
-  border-color: #ef4444;
+  background: #f43f5e;
+  border-color: #f43f5e;
   color: #ffffff;
   transform: scale(1.1);
 }
 
-/* ── Gold Countdown Progress Bar ── */
+/* ── Festive Countdown Progress Bar ── */
 .diwali-progress-bar {
   position: absolute;
   bottom: 0;
   left: 0;
-  height: 3px;
+  height: 3.5px;
   width: 100%;
-  background: linear-gradient(90deg, #fde047 0%, #f59e0b 50%, #ea580c 100%);
+  background: linear-gradient(90deg, #f59e0b 0%, #fb923c 50%, #f43f5e 100%);
   transform-origin: left;
   animation: diwali-progress-drain linear forwards;
 }
