@@ -2,42 +2,42 @@ import { useState, useEffect, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import './DiwaliPopup.css';
 
-/* ─── Glowing Animated Golden Diya SVG Component ─── */
-const DiyaVisual = ({ size = 72 }) => {
+/* ─── Glowing Animated Golden Diya SVG Component (Compact & Crisp) ─── */
+const DiyaVisual = ({ size = 48 }) => {
   return (
-    <div className="diwali-visual-center" style={{ width: size * 1.6, height: size }}>
+    <div className="diwali-visual-center" style={{ width: size * 1.5, height: size }}>
       <svg viewBox="0 0 120 90" width="100%" height="100%" className="diwali-diya-svg">
         <defs>
-          <radialGradient id="diyaGlowAuraPastel" cx="50%" cy="35%" r="60%">
+          <radialGradient id="diyaGlowAuraBright" cx="50%" cy="35%" r="60%">
             <stop offset="0%" stopColor="#fef08a" stopOpacity="0.95" />
             <stop offset="35%" stopColor="#f59e0b" stopOpacity="0.5" />
             <stop offset="70%" stopColor="#fb923c" stopOpacity="0.2" />
             <stop offset="100%" stopColor="#f43f5e" stopOpacity="0" />
           </radialGradient>
-          <linearGradient id="diyaGoldBasePastel" x1="0%" y1="0%" x2="100%" y2="100%">
+          <linearGradient id="diyaGoldBaseBright" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#fef3c7" />
             <stop offset="30%" stopColor="#f59e0b" />
             <stop offset="70%" stopColor="#d97706" />
             <stop offset="100%" stopColor="#92400e" />
           </linearGradient>
-          <linearGradient id="diyaFlameCorePastel" x1="50%" y1="0%" x2="50%" y2="100%">
+          <linearGradient id="diyaFlameCoreBright" x1="50%" y1="0%" x2="50%" y2="100%">
             <stop offset="0%" stopColor="#ffffff" />
             <stop offset="25%" stopColor="#fef08a" />
             <stop offset="65%" stopColor="#f59e0b" />
             <stop offset="100%" stopColor="#ea580c" />
           </linearGradient>
-          <filter id="flameBlurPastel" x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="1.6" />
+          <filter id="flameBlurBright" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="1.5" />
           </filter>
         </defs>
 
         {/* Ambient Warm Golden Aura */}
-        <circle cx="60" cy="32" r="34" fill="url(#diyaGlowAuraPastel)" className="diwali-aura-pulse" />
+        <circle cx="60" cy="32" r="34" fill="url(#diyaGlowAuraBright)" className="diwali-aura-pulse" />
 
         {/* Traditional Golden Clay Bowl Base */}
         <path
           d="M 18 52 Q 60 92 102 52 Q 60 62 18 52 Z"
-          fill="url(#diyaGoldBasePastel)"
+          fill="url(#diyaGoldBaseBright)"
           stroke="#fde047"
           strokeWidth="1.6"
         />
@@ -48,22 +48,20 @@ const DiyaVisual = ({ size = 72 }) => {
         <circle cx="60" cy="69" r="2.8" fill="#fef08a" />
         <circle cx="46" cy="65" r="2.2" fill="#fde047" />
         <circle cx="74" cy="65" r="2.2" fill="#fde047" />
-        <circle cx="34" cy="59" r="1.8" fill="#fef08a" />
-        <circle cx="86" cy="59" r="1.8" fill="#fef08a" />
 
         {/* Outer Soft Flame Halo */}
         <path
           d="M 60 10 Q 71 28 67 44 Q 60 48 53 44 Q 49 28 60 10 Z"
           fill="#fef08a"
           opacity="0.85"
-          filter="url(#flameBlurPastel)"
+          filter="url(#flameBlurBright)"
           className="diwali-flame-flicker"
         />
 
         {/* Inner Dancing Core Flame */}
         <path
           d="M 60 6 Q 72 27 68 46 Q 60 50 52 46 Q 48 27 60 6 Z"
-          fill="url(#diyaFlameCorePastel)"
+          fill="url(#diyaFlameCoreBright)"
           className="diwali-flame-flicker"
         />
 
@@ -74,17 +72,16 @@ const DiyaVisual = ({ size = 72 }) => {
   );
 };
 
-/* ─── Traditional Rangoli Mandala Background Watermark ─── */
+/* ─── Traditional Rangoli Background Watermark ─── */
 const RangoliWatermark = () => {
   return (
     <div className="diwali-rangoli-wrap" aria-hidden="true">
       <svg viewBox="0 0 200 200" className="diwali-rangoli-svg" fill="none">
         <circle cx="100" cy="100" r="92" stroke="#f59e0b" strokeWidth="0.8" strokeDasharray="3 3" opacity="0.4" />
-        <circle cx="100" cy="100" r="76" stroke="#f59e0b" strokeWidth="1" opacity="0.5" />
-        <circle cx="100" cy="100" r="60" stroke="#f59e0b" strokeWidth="0.8" strokeDasharray="2 2" opacity="0.4" />
-        <circle cx="100" cy="100" r="42" stroke="#ea580c" strokeWidth="1" opacity="0.4" />
-        <circle cx="100" cy="100" r="24" stroke="#f59e0b" strokeWidth="1.2" opacity="0.6" />
-        {/* 12-petaled floral geometry */}
+        <circle cx="100" cy="100" r="76" stroke="#f59e0b" strokeWidth="1" opacity="0.45" />
+        <circle cx="100" cy="100" r="60" stroke="#f59e0b" strokeWidth="0.8" strokeDasharray="2 2" opacity="0.35" />
+        <circle cx="100" cy="100" r="42" stroke="#ea580c" strokeWidth="1" opacity="0.35" />
+        <circle cx="100" cy="100" r="24" stroke="#f59e0b" strokeWidth="1.2" opacity="0.5" />
         {Array.from({ length: 12 }, (_, i) => {
           const angle = (i * 360) / 12;
           return (
@@ -94,9 +91,9 @@ const RangoliWatermark = () => {
                 fill="rgba(251, 191, 36, 0.15)"
                 stroke="#f59e0b"
                 strokeWidth="0.8"
-                opacity="0.6"
+                opacity="0.5"
               />
-              <circle cx="100" cy="16" r="2" fill="#f59e0b" opacity="0.6" />
+              <circle cx="100" cy="16" r="2" fill="#f59e0b" opacity="0.5" />
             </g>
           );
         })}
@@ -109,12 +106,12 @@ const RangoliWatermark = () => {
 const FloatingSparkles = () => {
   return (
     <div className="diwali-particles-wrap" aria-hidden="true">
-      {Array.from({ length: 18 }, (_, i) => {
+      {Array.from({ length: 14 }, (_, i) => {
         const isStar = i % 3 === 1;
-        const size = 6 + (i % 3) * 4;
-        const delay = `${(i * 0.3) % 4.5}s`;
-        const duration = `${4.5 + (i % 3.5)}s`;
-        const left = `${(i / 18) * 100}%`;
+        const size = 5 + (i % 3) * 3;
+        const delay = `${(i * 0.3) % 4}s`;
+        const duration = `${4 + (i % 3)}s`;
+        const left = `${(i / 14) * 100}%`;
         const color = ['#f59e0b', '#fbbf24', '#f97316', '#fb7185', '#d97706'][i % 5];
 
         const style = {
@@ -150,7 +147,7 @@ const FloatingSparkles = () => {
   );
 };
 
-/* ─── Main Modern Pastel Diwali Wishes Popup ─── */
+/* ─── Main Compact Bright Pastel Diwali Wishes Popup ─── */
 const DiwaliPopup = () => {
   const [phase, setPhase] = useState('hidden'); // hidden | entering | visible | leaving
   const [triggerKey, setTriggerKey] = useState(0);
@@ -166,7 +163,7 @@ const DiwaliPopup = () => {
     setTriggerKey((prev) => prev + 1);
     setPhase('entering');
 
-    // Auto-hide after 7 seconds to let the wishes breathe
+    // Auto-hide after 7 seconds
     hideTimerRef.current = setTimeout(() => {
       setPhase('leaving');
       hideTimer2Ref.current = setTimeout(() => setPhase('hidden'), 600);
@@ -206,7 +203,6 @@ const DiwaliPopup = () => {
     navigate('/products');
   };
 
-  // Only render on Home page when not hidden
   if (location.pathname !== '/' || phase === 'hidden') {
     return null;
   }
@@ -223,40 +219,36 @@ const DiwaliPopup = () => {
       {/* Decorative Rangoli Mandala Background Watermark */}
       <RangoliWatermark />
 
-      {/* Floating Gold & Amber Festive Sparkles */}
+      {/* Floating Sparkles */}
       <FloatingSparkles />
 
       {/* Content Wrapper */}
       <div className="diwali-panel-content">
-        {/* Modern Pastel Festive Badge Pill */}
+        {/* Festive Badge Pill */}
         <div className="diwali-badge-pill">
           <span className="diwali-badge-star">✨</span>
           <span className="diwali-badge-text">Shubh Deepavali</span>
           <span className="diwali-badge-star">✨</span>
         </div>
 
-        {/* Glowing Center Diya */}
-        <DiyaVisual size={68} />
+        {/* Compact Glowing Diya */}
+        <DiyaVisual size={46} />
 
         {/* Wishes Typographic Block */}
         <div className="diwali-text-block">
           <h3 className="diwali-wishes-title">Happy Diwali!</h3>
 
-          {/* Heartfelt Greeting Card Quote in Modern Pastel Glass */}
+          {/* Compact Heartfelt Greeting Quote Card */}
           <div className="diwali-quote-container">
             <span className="diwali-quote-mark">“</span>
             <p className="diwali-quote-text">
-              May the divine light of Diwali illuminate your life with health, happiness, prosperity, and an everlasting radiant glow.
+              May the divine light of Diwali illuminate your life with health, happiness & radiant glow.
             </p>
             <span className="diwali-quote-mark">”</span>
           </div>
-
-          <p className="diwali-slogan">
-            Wishing you a joyous & radiant festival of lights! 🪔
-          </p>
         </div>
 
-        {/* Elegant Modern Interactive CTA Button */}
+        {/* Elegant Compact CTA Button */}
         <button className="diwali-cta-btn" onClick={handleCTAClick}>
           <span className="diwali-cta-text">Celebrate With The Wave</span>
           <span className="diwali-cta-diya">🪔</span>

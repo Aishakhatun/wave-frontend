@@ -524,19 +524,6 @@ const Products = () => {
                       )}
                     </div>
 
-                    {/* Diwali Free Pouch Highlight Banner */}
-                    {product.isDiwaliOffer && (
-                      <div className="flex items-center justify-between gap-1 mt-2 px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-amber-50 via-yellow-50 to-emerald-50 border border-amber-300 shadow-sm">
-                        <div className="flex items-center gap-1.5">
-                          <span className="text-[12px]">🪔</span>
-                          <span className="text-[9px] font-black text-amber-900 uppercase tracking-tight">
-                            Includes FREE Pouch (Worth ₹499)
-                          </span>
-                        </div>
-                        <span className="text-[12px]">🎁</span>
-                      </div>
-                    )}
-
                     {/* Bottom Pricing & Buy Button */}
                     <div className="mt-auto pt-2 border-t border-slate-100 flex items-center justify-between gap-1.5">
                       <div className="flex items-center gap-1.5 flex-wrap">
