@@ -16,119 +16,10 @@ import p4Desc from '../assets/product4_description.jpeg';
 import p5Img from '../assets/product5.jpg';
 import p5Desc from '../assets/product5_description.jpeg';
 import gummiComboImg from '../assets/gummies_combo_rakhi.png';
-import diwaliGummiesImg from '../assets/diwali_combo_gummies.jpg';
-import diwaliSaltImg from '../assets/diwali_combo_salt.jpg';
-import diwaliShampooImg from '../assets/diwali_combo_shampoo.jpg';
-import diwaliAllInOneImg from '../assets/diwali_combo_allinone.jpg';
 import pouchImg from '../assets/wave_pouch.jpg';
 
 // ── Static product data with complete purchase options ─────────────────────────
 const PRODUCTS = [
-  // ── Diwali Special Festive Offers ──────────────────────────────────────
-  {
-    id: 7,
-    name: 'Diwali Special: 3 Gummies Combo + 1 FREE Pouch',
-    tagline: 'Calcium+D2 · KidsVita · Hair, Skin & Nails + FREE Stylish Pouch',
-    category: 'Diwali Offers',
-    badge: '🪔 Diwali Special',
-    isDiwaliOffer: true,
-    weight: '3 × 30 Gummies + 1 Pouch',
-    price: 700,
-    originalPrice: 810,
-    discount: '14% OFF',
-    rating: 5.0,
-    reviewsCount: 340,
-    image: diwaliGummiesImg,
-    freePouch: true,
-    description:
-      'Brighten your festive season with our 3-Gummies wellness hamper (Calcium+D2, KidsVita & HSN), plus our exclusive designer travel pouch completely FREE.',
-    benefits: [
-      '3 Complete Daily Wellness Formulations (Zero Sugar)',
-      'Includes 1 FREE Designer Wave Travel Pouch (Worth ₹499)',
-      'Limited Shubh Diwali Festive Batch'
-    ],
-    bgColor: '#fff1f2',
-    isStoreOnly: true,
-    offerEnds: 'Diwali Festive Edition',
-  },
-  {
-    id: 8,
-    name: 'Diwali Special: 3 Spa Salt + 1 FREE Pouch',
-    tagline: '3 × 200g Intense Glowing Spa Salt + FREE Stylish Pouch',
-    category: 'Diwali Offers',
-    badge: '🪔 Festive Glow',
-    isDiwaliOffer: true,
-    weight: '3 × 200g + 1 Pouch',
-    price: 450,
-    originalPrice: 500,
-    discount: '10% OFF',
-    rating: 5.0,
-    reviewsCount: 280,
-    image: diwaliSaltImg,
-    freePouch: true,
-    description:
-      'Reveal silky-smooth festive radiance with 3 packs of Intense Glowing Spa Salt (200g each), plus our complimentary designer travel pouch 100% FREE.',
-    benefits: [
-      'Deep mineral exfoliation for instant radiant glow',
-      'Includes 1 FREE Designer Wave Travel Pouch (Worth ₹499)',
-      'Complete festive body care pampering'
-    ],
-    bgColor: '#e7f8fc',
-    isStoreOnly: true,
-    offerEnds: 'Diwali Festive Edition',
-  },
-  {
-    id: 9,
-    name: 'Diwali Special: 3 Dry Shampoo + 1 FREE Pouch',
-    tagline: '3 × 100ml Instant Refresh Dry Shampoo + FREE Stylish Pouch',
-    category: 'Diwali Offers',
-    badge: '🪔 Festive Fresh',
-    isDiwaliOffer: true,
-    weight: '3 × 100ml + 1 Pouch',
-    price: 650,
-    originalPrice: 750,
-    discount: '13% OFF',
-    rating: 5.0,
-    reviewsCount: 210,
-    image: diwaliShampooImg,
-    freePouch: true,
-    description:
-      'Stay party-ready all festive season with 3 Wave Dry Shampoos (100ml each) that absorb oil and add bouncy volume — with our designer beauty pouch 100% FREE.',
-    benefits: [
-      'Instant bouncy volume & oil absorption (zero residue)',
-      'Includes 1 FREE Designer Wave Travel Pouch (Worth ₹499)',
-      'Compact & travel-friendly for celebrations'
-    ],
-    bgColor: '#fff4eb',
-    isStoreOnly: true,
-    offerEnds: 'Diwali Festive Edition',
-  },
-  {
-    id: 10,
-    name: 'Diwali Special: Festive Trio + 1 FREE Pouch',
-    tagline: '1 Spa Salt + 1 Gummy + 1 Dry Shampoo + FREE Stylish Pouch',
-    category: 'Diwali Offers',
-    badge: '🪔 Bestseller Combo',
-    isDiwaliOffer: true,
-    weight: '1 Salt + 1 Gummy + 1 Shampoo + 1 Pouch',
-    price: 600,
-    originalPrice: 670,
-    discount: '10% OFF',
-    rating: 5.0,
-    reviewsCount: 450,
-    image: diwaliAllInOneImg,
-    freePouch: true,
-    description:
-      'The quintessential head-to-toe Diwali glow hamper: 1 Spa Salt (200g), 1 Dry Shampoo (100ml), and 1 Wellness Gummy (30s) — plus our designer zippered pouch 100% FREE.',
-    benefits: [
-      'Complete head-to-toe festive beauty & wellness care',
-      'Includes 1 FREE Designer Wave Travel Pouch (Worth ₹499)',
-      'Our most popular Diwali gifting hamper'
-    ],
-    bgColor: '#fef3c7',
-    isStoreOnly: true,
-    offerEnds: 'Diwali Festive Edition',
-  },
   // ── Raksha Bandhan Sibling Gummies Combo ──────────────────────────────────
   {
     id: 6,
@@ -321,8 +212,7 @@ const Products = () => {
 
   const categories = [
     'All',
-    'Diwali Offers',
-    ...new Set(visibleProducts.filter(p => p.category !== 'Diwali Offers').map(p => p.category))
+    ...new Set(visibleProducts.map(p => p.category))
   ];
   const filteredProducts = visibleProducts.filter(p => {
     const matchCat = filter === 'All' || p.category === filter;
@@ -427,18 +317,11 @@ const Products = () => {
                     />
 
                     {/* Festive / Offer Badge */}
-                    {product.isDiwaliOffer ? (
-                      <div className="absolute top-2 left-2 flex items-center gap-1.5 bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 text-white px-2.5 py-1 rounded-full shadow-md border border-amber-300">
-                        <span className="text-[11px]">🪔</span>
-                        <span className="text-[8px] font-black uppercase tracking-wider text-amber-50">
-                          Diwali Special
-                        </span>
-                      </div>
-                    ) : product.badge ? (
+                    {product.badge && (
                       <div className="absolute top-2 left-2 bg-white/90 backdrop-blur px-2.5 py-0.5 rounded-full text-[8px] font-black text-ocean uppercase tracking-wider shadow-sm">
                         {product.badge}
                       </div>
-                    ) : null}
+                    )}
 
                     {/* Free Pouch Badge */}
                     {product.freePouch && (

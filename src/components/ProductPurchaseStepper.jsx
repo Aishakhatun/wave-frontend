@@ -71,7 +71,7 @@ export default function ProductPurchaseStepper({ product, isOpen, onClose }) {
 
   if (!isOpen || !product) return null;
 
-  const imagesList = product.isDiwaliOffer ? [product.image] : [product.image, product.descriptionImage].filter(Boolean);
+  const imagesList = [product.image, product.descriptionImage].filter(Boolean);
 
   const handleCopy = (text, type) => {
     navigator.clipboard.writeText(text);
@@ -127,9 +127,7 @@ export default function ProductPurchaseStepper({ product, isOpen, onClose }) {
                 
                 {/* Left Column: Image Gallery & Carousel Dots */}
                 <div className="sm:col-span-5 flex flex-col justify-center">
-                  <div className={`w-full aspect-square rounded-2xl overflow-hidden relative shadow-sm border border-slate-100 flex items-center justify-center ${
-                    product.isDiwaliOffer ? 'bg-[#18030a]' : 'bg-slate-50'
-                  }`}>
+                  <div className="w-full aspect-square rounded-2xl overflow-hidden relative shadow-sm border border-slate-100 flex items-center justify-center bg-slate-50">
                     <motion.img
                       key={activeImageIndex}
                       initial={{ opacity: 0, scale: 0.96 }}
@@ -139,7 +137,7 @@ export default function ProductPurchaseStepper({ product, isOpen, onClose }) {
                       alt={product.name}
                       loading="lazy"
                       decoding="async"
-                      className={`w-full h-full ${product.isDiwaliOffer ? 'object-cover' : 'object-contain p-3 drop-shadow-md'}`}
+                      className="w-full h-full object-contain p-3 drop-shadow-md"
                     />
 
                     {imagesList.length > 1 && (
